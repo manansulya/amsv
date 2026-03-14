@@ -169,29 +169,6 @@
             100% { transform: translate(0, 0); }
         }
 
-        #webcam-fake {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 160px;
-            height: 120px;
-            border: 3px solid #8B0000;
-            box-shadow: 0 0 20px red;
-            background: black;
-            z-index: 9995;
-            opacity: 0.8;
-            overflow: hidden;
-            border-radius: 5px;
-            pointer-events: none;
-        }
-
-        #webcam-canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-            filter: grayscale(100%) contrast(1.5) brightness(0.6);
-        }
-
         #camera-reflection {
             position: fixed;
             top: 20px;
@@ -277,9 +254,6 @@
     </div>
     <div id="terminal" style="display: none;"></div>
     <div id="flash-overlay"></div>
-    <div id="webcam-fake">
-        <canvas id="webcam-canvas" width="160" height="120"></canvas>
-    </div>
     <div id="camera-reflection"></div>
     <div class="glitch-screen" id="glitch-layer"></div>
     <div id="final-messages"></div>
@@ -392,8 +366,6 @@
         const terminal = document.getElementById('terminal');
         const flashOverlay = document.getElementById('flash-overlay');
         const startOverlay = document.getElementById('start-overlay');
-        const webcamCanvas = document.getElementById('webcam-canvas');
-        const ctx = webcamCanvas.getContext('2d');
         const cameraReflection = document.getElementById('camera-reflection');
         const glitchLayer = document.getElementById('glitch-layer');
         const finalMessagesDiv = document.getElementById('final-messages');
@@ -402,7 +374,6 @@
         let audioEnabled = false;
         let droneOsc = null;
         let backgroundInterval = null;
-        let webcamInterval = null;
         let reflectionInterval = null;
         let glitchInterval = null;
 
@@ -528,28 +499,6 @@
         }
 
         function startVisualEffects() {
-            webcamInterval = setInterval(() => {
-                ctx.fillStyle = 'black';
-                ctx.fillRect(0, 0, 160, 120);
-                for (let i = 0; i < 200; i++) {
-                    ctx.fillStyle = `rgba(139, 0, 0, ${Math.random() * 0.5})`;
-                    ctx.fillRect(Math.random() * 160, Math.random() * 120, 4, 4);
-                }
-                ctx.fillStyle = '#330000';
-                ctx.beginPath();
-                ctx.arc(80, 60, 30, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#8B0000';
-                ctx.beginPath();
-                ctx.arc(70, 50, 5, 0, Math.PI * 2);
-                ctx.arc(90, 50, 5, 0, Math.PI * 2);
-                ctx.fill();
-                if (Math.random() < 0.1) {
-                    ctx.fillStyle = '#8B0000';
-                    ctx.fillRect(0, Math.random() * 120, 160, 2);
-                }
-            }, 100);
-
             reflectionInterval = setInterval(() => {
                 if (Math.random() < 0.2) {
                     cameraReflection.style.opacity = 0.4;
@@ -567,7 +516,6 @@
         }
 
         function stopAllIntervals() {
-            clearInterval(webcamInterval);
             clearInterval(reflectionInterval);
             clearInterval(glitchInterval);
             clearInterval(backgroundInterval);
